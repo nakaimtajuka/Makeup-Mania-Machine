@@ -1,0 +1,106 @@
+{
+  "vibes": [
+    "Latina Baddie Makeup",
+    "Latte Makeup (Warm Monochromatic Bronzed)",
+    "90s Supermodel Grunge",
+    "Mob Wife Aesthetic (Smoky, Bold & Unapologetic)",
+    "Y3K Cyber Shimmer (Futuristic Chrome & Icy)",
+    "Clean Girl / No-Makeup Editorial",
+    "Strawberry Girl (Rosy, Freckled & Fresh)",
+    "Douyin / Soft Doll Glam",
+    "Soft Goth / Vampy Editorial",
+    "Old Hollywood / Classic Red-Carpet Glam",
+    "Euphoria / Festival Maximalist",
+    "Afro-Futuristic / Tribal Editorial",
+    "Office Siren (Sharp Brows, Taupe Shadow, Lined Lip)",
+    "Sugar Plum Fairy (Frosted Mauve & Shimmer)"
+  ],
+  "base": [
+    "Underpainting / Blush Sandwich (Cream under foundation)",
+    "Cloud Skin (Soft-focus, blurred velvet-matte glow)",
+    "Glass Skin / Pearl Skin (Spot-conceal + wet-look balm)",
+    "Transition / Draped Blush (Swept high into temples)",
+    "Sunset Ombré Blush (Coral blended into deep berry)",
+    "Full-Coverage Matte & Carved (Snatched & baked)",
+    "Glitter Freckles & Sunburnt Nose Bridge",
+    "Faux Freckles (Two-tone brown pens pressed in)",
+    "Cool-Toned Sculpt (Neutral/ashy contour, no warm bronzer)",
+    "Lit-From-Within Cream-Only Beat (Zero powder)",
+    "Signature / Comfort-Zone Base"
+  ],
+  "eyes": [
+    "Editorial Eye/Face Design",
+    "Reverse Cat-Eye (Bare upper lid, smoked lower lash line)",
+    "Graphic Negative-Space Liner (Floating crease or double wing)",
+    "Foil / Wet-Look Metallic Chrome Lid",
+    "Sharp Half-Cut Crease",
+    "Full Cut-Crease",
+    "Halo / Spotlight Eye (Dark corners, bright shimmer center)",
+    "Fox Eye / Siren Inner-Corner Wing",
+    "Smoked-Out Shadow Wing (No liquid liner)",
+    "Colored Inner-Corner Pop",
+    "Bare Lid + Wispy Bottom Lash Clusters",
+    "Smudged 'Lived-In' Kohl Liner",
+    "Double-Winged Editorial Eye"
+  ],
+  "eyeshadow_palettes": {
+    "1": [
+      "1-Color : Electric Cobalt Blue",
+      "1-Color : Molten Metallic Copper",
+      "1-Color : Icy Frosted Silver",
+      "1-Color : Deep Espresso Matte",
+      "1-Color : Pastel Lavender (over white base)",
+      "1-Color : Rich Emerald Shimmer"
+    ],
+    "2": [
+      "2-Color : Warm Terracotta + Metallic Copper",
+      "2-Color : Deep Plum + Frosted Mauve Shimmer",
+      "2-Color : Chocolate Brown + Champagne Gold",
+      "2-Color : Forest Green + Antique Gold",
+      "2-Color : Cool Slate Grey + Icy Silver",
+      "2-Color : Crimson Berry + Rose Gold"
+    ],
+    "3": [
+      "3-Color : Espresso Matte + Burnt Orange + Bright Gold",
+      "3-Color : Deep Aubergine + Magenta + Lilac Shimmer",
+      "3-Color : Navy Blue + Royal Cobalt + Icy Blue Inner Corner",
+      "3-Color : Warm Caramel + Brick Red + Bronze Foil",
+      "3-Color : Hunter Green + Olive Shimmer + Champagne",
+      "3-Color : Black Kohl + Cool Taupe + Pearl White Shimmer"
+    ]
+  },
+  "design_type": [
+    " Mini Daisies / 5-Dot Flowers (Dotting tool + center gem)",
+    " Four-Point Sparkle Stars (Stardust liner)",
+    " Tiny Floating Hearts",
+    " Pearl & Rhinestone Constellation Dots",
+    " Minimalist Double-Dots & Tear-Drops",
+    " Soft Fluffy Clouds (White liner + shimmer)",
+    " Half-Butterfly Wing (Extending from outer eye)",
+    " Full Monarch / Pastel Butterfly",
+    " Cherry Blossoms / Hibiscus Petals",
+    " Delicate Spiderwebs / Lace Corner",
+    " Abstract Swirls & Ribbon Waves",
+    " Cyber-Chrome Flames / Lightning Bolts",
+    " Afro-Futuristic Symmetrical Linework & Dots"
+  ],
+  "lips": [
+    "Blurred 'Nina Park' Soft-Focus Lip (Diffused edges + center gloss)",
+    "90s Espresso Liner + Milky Caramel Gloss",
+    "Ombré Concealer Lip (Dark brown liner + light center + thick gloss)",
+    "Velvet Matte Crimson / Brick Red",
+    "High-Shine Vinyl Red Lip",
+    "Blurred Berry / Plum Stain (Soft-matte balm finish)",
+    "Frosted Y2K Shimmer Gloss",
+    "Vampy Oxblood / Black-Cherry Gloss",
+    "Peel-Off Lip Stain + Clear Hydrating Oil",
+    "Monochromatic Terracotta Satin Lip",
+    "Brown-Lined Pink Nude (High-Shine Gloss)"
+  ],
+  "wildcards": [
+    "Swap 1 slip for a redo",
+    "Use a lipstick as your blush",
+    "No foundation allowed (spot-conceal only)",
+    "Must use at least 1 glitter or metallic product"
+  ]
+}
