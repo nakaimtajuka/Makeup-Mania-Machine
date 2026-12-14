@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makeup Mania Machine — Roulette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Makeup <span>Mania</span> Machine</a>
+      <div class="nav-right">
+        <a href="history.html" class="nav-link">HISTORY</a>
+        <button id="theme-toggle" class="theme-btn" title="Switch Light/Dark Mode">☀️ LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Title Row -->
+    <section class="hero">
+      <div>
+        <p class="eyebrow">● MAKEUP LOOK GENERATOR</p>
+        <h1>Makeup <em>Roulette</em> Draw</h1>
+      </div>
+    </section>
+
+    <!-- 2x2 Grid of Makeup Bowls -->
+    <main class="bowls-grid">
+      <!-- Bowl 01: The Vibe -->
+      <article class="bowl-card">
+        <div class="card-top">
+          <span class="bowl-label">01 / THE VIBE</span>
+          <button class="reroll-btn" data-category="vibes" title="Re-roll Vibe">↻</button>
+        </div>
+        <h2 id="val-vibes" class="bowl-title">Editorial Grunge Glam</h2>
+        <p class="bowl-desc">Set the overarching mood, era, and aesthetic direction for your look.</p>
+        <div class="card-actions">
+          <button class="pill-action add-trigger" data-category="vibes" data-title="01 / The Vibe">+ ADD ITEM</button>
+          <button class="pill-action edit-trigger" data-category="vibes" data-title="01 / The Vibe">✎ EDIT CATEGORY</button>
+        </div>
+      </article>
+
+      <!-- Bowl 02: Base & Cheeks -->
+      <article class="bowl-card">
+        <div class="card-top">
+          <span class="bowl-label">02 / BASE &amp; CHEEKS</span>
+          <button class="reroll-btn" data-category="base" title="Re-roll Base">↻</button>
+        </div>
+        <h2 id="val-base" class="bowl-title">Glass-Skin Dew &amp; Draped Coral Blush</h2>
+        <p class="bowl-desc">Complexion finish, highlight placement, and cheek sculpting technique.</p>
+        <div class="card-actions">
+          <button class="pill-action add-trigger" data-category="base" data-title="02 / Base & Cheeks">+ ADD ITEM</button>
+          <button class="pill-action edit-trigger" data-category="base" data-title="02 / Base & Cheeks">✎ EDIT CATEGORY</button>
+        </div>
+      </article>
+
+      <!-- Bowl 03: Eye Design -->
+      <article class="bowl-card">
+        <div class="card-top">
+          <span class="bowl-label">03 / EYE DESIGN</span>
+          <button class="reroll-btn" data-category="eyes" title="Re-roll Eyes">↻</button>
+        </div>
+        <h2 id="val-eyes-design" class="bowl-title">Smudged Espresso Wing with Copper Shimmer</h2>
+        <p id="val-eyes-scheme" class="bowl-desc">Max 2 Colors · Analogous Warm Earth Tones</p>
+
+        <!-- Conditional Design Motif (Only shows when Editorial Eye/Face Design is drawn) -->
+        <div id="design-motif-box" class="motif-strip hidden">
+          <span>✨ Motif: <strong id="val-design-type"></strong></span>
+          <button class="mini-reroll reroll-btn" data-category="design_type" title="Re-roll Motif">↻</button>
+        </div>
+
+        <div class="card-actions">
+          <button class="pill-action add-trigger" data-category="eyes" data-title="03 / Eye Design">+ ADD ITEM</button>
+          <button class="pill-action edit-trigger" data-category="eyes" data-title="03 / Eye Design">✎ EDIT CATEGORY</button>
+        </div>
+      </article>
+
+      <!-- Bowl 04: Color & Lip -->
+      <article class="bowl-card">
+        <div class="card-top">
+          <span class="bowl-label">04 / COLOR &amp; LIP</span>
+          <button class="reroll-btn" data-category="lips" title="Re-roll Lips">↻</button>
+        </div>
+        <h2 id="val-lips" class="bowl-title">Blurred Berry-Wine Stain</h2>
+        <p class="bowl-desc">Lip pigment texture, liner contrast, and glossy or velvet finish.</p>
+        <div class="card-actions">
+          <button class="pill-action add-trigger" data-category="lips" data-title="04 / Color & Lip">+ ADD ITEM</button>
+          <button class="pill-action edit-trigger" data-category="lips" data-title="04 / Color & Lip">✎ EDIT CATEGORY</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Wildcard Alert Banner -->
+    <section id="wildcard-banner" class="wildcard-bar hidden">
+      <div class="wildcard-left">
+        <div class="wildcard-icon">✦</div>
+        <div>
+          <span class="wildcard-eyebrow">WILDCARD ALERT</span>
+          <p id="wildcard-text"></p>
+        </div>
+      </div>
+      <span class="twist-pill">ACTIVE TWIST</span>
+    </section>
+
+    <!-- Full-Width Action Buttons -->
+    <section class="cta-stack">
+      <button id="spin-all-btn" class="btn-spin">🎰 SPIN ALL BOWLS</button>
+      <button id="save-makeup-btn" class="btn-save">💾 SAVE MAKEUP</button>
+      <p id="toast-msg" class="toast-msg"></p>
+    </section>
+
+    <!-- Previous Combinations Preview Strip -->
+    <section class="recent-section">
+      <div class="recent-header">
+        <h3>🕒 Previous Combinations</h3>
+        <a href="history.html" class="recent-link">VIEW ALL HISTORY →</a>
+      </div>
+      <div id="recent-grid" class="recent-grid"></div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    © 2026 Makeup Mania Machine. All rights reserved.
+  </footer>
+
+  <!-- POP-UP MODAL 1: ADD NEW ITEM -->
+  <div id="add-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">ADD NEW ITEM</span>
+          <h3 id="add-modal-title">04 / Color &amp; Lip</h3>
+        </div>
+        <button type="button" class="close-modal" data-close="add-modal">✕</button>
+      </div>
+      <form id="add-item-form">
+        <label for="new-item-input" class="input-label">ITEM NAME</label>
+        <input
+          type="text"
+          id="new-item-input"
+          placeholder="e.g., Glossy Espresso Lip"
+          required
+        />
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" data-close="add-modal">CANCEL</button>
+          <button type="submit" class="btn-pink">SAVE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL 2: EDIT CATEGORY (Shows Only User-Added Items) -->
+  <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">EDIT CATEGORY</span>
+          <h3 id="edit-modal-title">04 / Color &amp; Lip</h3>
+        </div>
+        <button type="button" class="close-modal" data-close="edit-modal">✕</button>
+      </div>
+
+      <div id="custom-items-container" class="custom-list">
+        <p class="empty-custom">No custom items added to this category yet.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" data-close="edit-modal">CANCEL</button>
+        <button type="button" id="save-edited-btn" class="btn-pink">SAVE EDITED ITEM</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

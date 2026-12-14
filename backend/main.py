@@ -25,6 +25,7 @@ app.add_middleware(
 
 DATA_FILE = Path(__file__).parent / "prompts.json"
 SAVED_FILE = Path(__file__).parent / "saved_looks.json"
+CUSTOM_FILE = Path(__file__).parent / "custom_prompts.json"
 
 AllCategory = Literal["vibes", "base", "eyes", "design_type", "lips"]
 DESIGN_TRIGGER = "Editorial Eye/Face Design"
@@ -103,6 +104,16 @@ def save_looks_to_file(looks: list[dict]) -> None:
     with open(SAVED_FILE, "w", encoding="utf-8") as f:
         json.dump(looks, f, indent=2, ensure_ascii=False)
 
+def load_custom_prompts() -> dict:
+    if not CUSTOM_FILE.exists():
+        return {"vibes": [], "base": [], "eyes": [], "design_type": [], "lips": []}
+    with open(CUSTOM_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_custom_prompts(data: dict) -> None:
+    with open(CUSTOM_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
 def roll_eye_challenge(data: dict, fixed_count: int | None = None) -> EyeDraw:
     count = fixed_count if fixed_count in (1, 2, 3) else random.randint(1, 3)
@@ -207,6 +218,10 @@ def delete_saved_look(look_id: str):
     save_looks_to_file(updated)
     return {"message": "Saved combination deleted."}
 
+@app.get("/api/custom-prompts")
+def get_custom_prompts():
+    """Returns only the items manually added by the user per category."""
+    return load_custom_prompts()
 
 # --- Bowl Management Endpoints (Add, Edit, Delete) ---
 @app.post("/api/prompts", status_code=201)
@@ -222,6 +237,12 @@ def add_prompt(payload: NewPromptRequest):
 
     data[payload.category].append(clean_item)
     save_prompts(data)
+
+    custom = load_custom_prompts()
+    if clean_item not in custom[payload.category]:
+        custom[payload.category].append(clean_item)
+        save_custom_prompts(custom)
+    
     return {
         "message": f"Added '{clean_item}' to {payload.category}",
         "category": payload.category,
@@ -247,6 +268,13 @@ def edit_prompt(payload: UpdatePromptRequest):
     index = bowl.index(payload.old_item)
     bowl[index] = clean_new
     save_prompts(data)
+
+    custom = load_custom_prompts()
+    if payload.old_item in custom[payload.category]:
+        c_idx = custom[payload.category].index(payload.old_item)
+        custom[payload.category][c_idx] = clean_new
+        save_custom_prompts(custom)
+
     return {
         "message": f"Updated '{payload.old_item}' to '{clean_new}' in {payload.category}",
         "category": payload.category,
@@ -266,6 +294,12 @@ def delete_prompt(payload: DeletePromptRequest):
 
     bowl.remove(payload.item)
     save_prompts(data)
+
+    custom = load_custom_prompts()
+    if payload.item in custom[payload.category]:
+        custom[payload.category].remove(payload.item)
+        save_custom_prompts(custom)
+
     return {
         "message": f"Deleted '{payload.item}' from {payload.category}",
         "category": payload.category,
